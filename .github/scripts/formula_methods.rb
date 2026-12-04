@@ -78,12 +78,12 @@
       for factory in (insight_app, converge_app):
           app = factory()
           if factory is insight_app:
-              tabs = [block for block in app.blocks.values()
-                      if getattr(block, "elem_id", None) == "awe-workspace-tabs"]
-              assert len(tabs) == 1 and tabs[0].selected == "inspection"
-              references = [block for block in app.blocks.values()
-                            if getattr(block, "elem_id", None) == "awe-reference-attribution"]
-              assert len(references) == 1 and references[0].open is False
+              workspace = {block.elem_id: block for block in app.blocks.values()
+                           if getattr(block, "elem_id", None)}
+              assert workspace["awe-workspace-source"].value == "inspection"
+              assert workspace["awe-trajectory-workspace"].visible is True
+              assert workspace["awe-saved-workspace"].visible is False
+              assert workspace["awe-reference-attribution"].open is False
           try:
               _, url, _ = app.launch(server_name="127.0.0.1", server_port=#{free_port},
                                      prevent_thread_lock=True, quiet=True, inbrowser=False)
