@@ -15,7 +15,7 @@ jobs:
       matrix:
         os: [macos-26, macos-26-intel, macos-15, macos-15-intel, ubuntu-24.04, ubuntu-24.04-arm]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 30
+    timeout-minutes: ${{ endsWith(matrix.os, '-intel') && 120 || 30 }}
     permissions:
       contents: read
       attestations: write
@@ -39,6 +39,11 @@ jobs:
           if brew help trust >/dev/null 2>&1; then
             brew trust --formula "$FORMULA"
           fi
+      # Intel macOS no longer has bottles for every Homebrew dependency.
+      # Build any missing prerequisites before --build-bottle checks them.
+      - name: Install dependencies on Intel macOS
+        if: endsWith(matrix.os, '-intel')
+        run: brew install --only-dependencies "$FORMULA"
       - name: Build bottle
         run: |
           brew style Formula/trajviz.rb
