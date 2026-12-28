@@ -9,6 +9,16 @@ class Trajviz < Formula
   sha256 "44112b5ab87f989880df3d4b6390b7bb58093ca022f5fa1340a285387d7bdf43"
   license "MIT"
 
+  bottle do
+    root_url "https://github.com/rshu/homebrew-trajviz/releases/download/trajviz-0.9.0"
+    sha256 cellar: :any, arm64_tahoe:   "b7c50544560f6b3dbcd0a47c29d952d839f97f8f0f087c2cab62a33e3b799a05"
+    sha256 cellar: :any, arm64_sequoia: "2ea7aa763055c569ed621def88d0e4ae773fb19d684e44cb2c90765b46a4a0c5"
+    sha256 cellar: :any, tahoe:         "43a9c5a77e41bb8969c14b21f16b86c78a792a2ad8f37e3d9589a870ef6649dd"
+    sha256 cellar: :any, sequoia:       "f0e2a514aa11a9742cfed5efd94651a92e0fc9ebaf1a557363f674e9e2eaa21a"
+    sha256 cellar: :any, arm64_linux:   "c5499d3f3332c14eace1f17657a4f76a591999a05de129417e68fa31bfd68c12"
+    sha256 cellar: :any, x86_64_linux:  "7c143159d977000978fc6c686364ed0375ad623437ee1202427eb35ad4918200"
+  end
+
   depends_on "libyaml"
   depends_on "python@3.14"
 
